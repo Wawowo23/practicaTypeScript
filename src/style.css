@@ -1,0 +1,232 @@
+:root {
+--color-primary: #8a2be2;
+--color-secondary: #ff69b4;
+--color-text-light: #f3f3f3;
+--color-text-dark: #cccccc;
+--color-background: #1a1a1a;
+--color-card-bg: #2b2b2b;
+--color-border-dark: #444444;
+--color-success: #28a745;
+--color-danger: #dc3545;
+}
+
+body { 
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: var(--color-background);
+color: var(--color-text-light);
+margin: 0;
+padding: 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+min-height: 100vh;
+}
+
+body > span {
+    margin-top: 15px;
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+
+body > select, body > input, body > button {
+margin: 10px 0;
+padding: 10px 15px;
+border-radius: 8px;
+border: 1px solid var(--color-border-dark);
+background-color: var(--color-card-bg); /* Fondo de input/select oscuro */
+color: var(--color-text-light);
+display: block; 
+width: 100%; 
+max-width: 350px; 
+box-sizing: border-box;
+}
+
+/* Estilos de botones de acción */
+#boton-lista, #boton-juego {
+background-color: var(--color-primary);
+color: white; 
+border: none;
+cursor: pointer;
+font-weight: 600;
+transition: background-color 0.3s, transform 0.2s;
+}
+
+#boton-lista:hover, #boton-juego:hover {
+background-color: #701fb3; /* Violeta más oscuro */
+transform: translateY(-2px); /* Mantengo el efecto hover que tenías */
+}
+
+#container-preguntas-juego {
+width: 95%; /* Corregido: se asume 95% */
+max-width: 800px; /* Corregido */
+margin-top: 20px;
+}
+
+.pregunta-container {
+background-color: var(--color-card-bg); /* Corregido */
+border-radius: 12px; /* Corregido */
+box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+padding: 30px; /* Se añade el padding que faltaba */
+margin-bottom: 30px; /* Se añade el margin-bottom que faltaba */
+}
+
+
+.pregunta-header {
+display: flex; /* Corregido */
+justify-content: space-between; /* Corregido */
+align-items: center; /* Corregido */
+margin-bottom: 20px;
+padding-bottom: 15px;
+border-bottom: 2px solid var(--color-border-dark);
+font-size: 1em; /* Corregido */
+color: var(--color-text-dark); 
+}
+
+/* Dificultad y colores personalizados */
+.dificultad-nivel {
+padding: 4px 10px;
+border-radius: 6px;
+color: white;
+font-size: 0.9em;
+margin-left: 8px;
+font-weight: bold;
+}
+
+.nivel-easy {
+background-color: var(--color-success);
+}
+
+.nivel-medium {
+background-color: var(--color-secondary); /* Usamos el rosa para medio */
+color: white;
+}
+
+.nivel-hard {
+background-color: var(--color-danger);
+}
+
+/* Título de la pregunta */
+.pregunta-titulo {
+font-size: 1.6em;
+margin-bottom: 25px;
+font-weight: 700;
+line-height: 1.5;
+color: var(--color-primary); /* Título en violeta */
+}
+
+/* Contenedor de las respuestas */
+.respuestas-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+gap: 15px;
+}
+
+/* Estilos para los botones de respuesta */
+.respuesta-opcion {
+width: 100%;
+padding: 15px 20px;
+border: 2px solid var(--color-border-dark);
+background-color: var(--color-background); /* Fondo de botón de respuesta oscuro */
+color: var(--color-text-light);
+text-align: left;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.3s ease;
+font-weight: 500;
+}
+
+.respuesta-opcion:hover:not(:disabled) {
+background-color: var(--color-secondary); /* Rosa al pasar el ratón */
+color: white; /* Texto blanco */
+border-color: var(--color-secondary);
+transform: translateY(-3px);
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos de Feedback de Respuesta */
+.respuesta-opcion:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.respuesta-opcion:disabled.respuesta-correcta {
+    background-color: var(--color-success); 
+    color: white;
+    border-color: var(--color-success);
+}
+
+.respuesta-opcion:disabled.respuesta-incorrecta {
+    background-color: var(--color-danger); 
+    color: white;
+    border-color: var(--color-danger);
+}
+
+.respuesta-opcion:disabled[data-respuesta].respuesta-correcta-no-pulsada {
+    background-color: #2e603e; /* Verde más oscuro para fondo oscuro */
+    color: white;
+    border-color: var(--color-success);
+}
+
+
+/* Botones de control (Volver al Inicio y Siguiente) */
+#boton-inicio, #container-preguntas-juego > button {
+background-color: var(--color-primary);
+color: white;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+padding: 15px 30px;
+font-size: 1.1em;
+font-weight: bold;
+margin-top: 40px; 
+margin-bottom: 20px;
+display: block;
+width: auto; 
+margin-left: auto;
+margin-right: auto;
+transition: background-color 0.3s, transform 0.2s;
+}
+
+#boton-inicio:hover, #container-preguntas-juego > button:hover {
+background-color: #701fb3;
+transform: translateY(-2px);
+}
+
+.alert {
+margin-top: 20px;
+border-radius: 8px;
+font-weight: 500;
+}
+
+
+@media (max-width: 768px) {
+body {
+padding: 15px;
+align-items: stretch; 
+}
+
+body > span, body > select, body > input, body > button {
+max-width: 100%;
+}
+
+.pregunta-container {
+padding: 20px;
+}
+
+.pregunta-header {
+flex-direction: column;
+align-items: flex-start;
+}
+    
+.pregunta-dificultad {
+margin-top: 10px;
+}
+
+.pregunta-titulo {
+font-size: 1.4em;
+}
+    
+.respuestas-container {
+grid-template-columns: 1fr; 
+}
+}

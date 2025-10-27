@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>practicajson</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="./src/style.css" rel="stylesheet">
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <span>Elija la dificultad</span>
+    <select id="select-dificultad">
+      <option value="any">Cualquiera</option>
+      <option value="easy">Fácil</option>
+      <option value="medium">Mediana</option>
+      <option value="hard">Dificil</option>
+    </select>
+
+    <span>Elija la categoría</span>
+    <select id="select-categoria">
+    <option value="-1">Todas</option>
+    <option value="9">Conocimiento general</option>
+    <option value="10">Entretenimiento: Libros</option>
+    <option value="11">Entretenimiento: Cine</option>
+    <option value="12">Entretenimiento: Música</option>
+    <option value="13">Entretenimiento: Musicales y Teatro</option>
+    <option value="14">Entretenimiento: Televisión</option>
+    <option value="15">Entretenimiento: Videojuegos</option>
+    <option value="16">Entretenimiento: Juegos de mesa</option>
+    <option value="17">Ciencia y naturaleza</option>
+    <option value="18">Ciencia: Informática</option>
+    <option value="19">Ciencia: Matemáticas</option>
+    <option value="20">Mitología</option>
+    <option value="21">Deportes</option>
+    <option value="22">Geografía</option>
+    <option value="23">Historia</option>
+    <option value="24">Política</option>
+    <option value="25">Arte</option>
+    <option value="26">Celebridades</option>
+    <option value="27">Animales</option>
+    <option value="28">Vehículos</option>
+    <option value="29">Entretenimiento: Cómics</option>
+    <option value="30">Ciencia: Dispositivos</option>
+    <option value="31">Entretenimiento: Anime y Manga japonés</option>
+    <option value="32">Entretenimiento: Dibujos animados</option>
+</select>
+
+    <span>Cantidad de preguntas</span>
+    <input type="number" min="1" max="4000" id="cantidad-preguntas" required >
+
+    <button id="boton-lista">Ver Preguntas</button>
+    <button id="boton-juego">Jugar</button>
+    
+
+    
+  </body>
+</html>
